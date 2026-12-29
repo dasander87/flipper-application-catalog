@@ -1,25 +1,29 @@
-# Flipper Apps Catalog
-This is a public repository for community developed apps for Flipper Zero. 
+# Timer Clock
 
-This repository hosts app manifests that contain app metadata and build information. This repository doesn't host app source code.
+A lightweight count-up (stopwatch) and count-down timer app for Flipper Zero with a full-screen scaled 3×5 bitmap focus mode.
 
-## How to install an app
-Apps from this repository are automatically built and archived to Flipper Application Mirror. Use Flipper companion apps to search and install apps from this repository:
- - iOS: [download from App Store](https://apps.apple.com/app/flipper-mobile-app/id1534655259)
- - Android: [download from Google Play](https://play.google.com/store/apps/details?id=com.flipperdevices.app)
- - Web: [Flipper Lab](https://lab.flipper.net/apps) _(chromium-based browser required)_
+## Features
 
-## How to contribute an app
+- **Dual Modes:** Switch between Count Down and Count Up (stopwatch) with `Left` / `Right` while stopped.
+- **Full-Screen Focus Mode:** While running, the UI clears away and renders large, custom-scaled 3×5 bitmap digits sized for readability (`scale = 8` for lead-in, `6` for `MM:SS`, `4` for `H:MM:SS`).
+- **Backlight Lock:** Automatically keeps the display backlight on while the timer is running and restores auto behavior when paused, reset, or finished.
+- **Configurable Lead-In (0–99s):** Optional pre-start countdown with a beep and vibration cue when the main timer begins.
+- **On-Device Editing:** Adjust countdown `HH:MM:SS` and lead-in seconds directly on the Flipper with highlighted field selection.
+- **Finish Alert:** Visual blink, vibration, and audiovisual alert when a countdown reaches `00:00:00`.
 
-Read [Contribution Guide](documentation/Contributing.md) to learn how to add and update your app to the Apps Catalog.
+## Controls
 
-## How to report an issue
-If you have found a bug in an app or want to suggest an improvement, please contact the app's developer using the contact information provided in the app manifest, or by opening an issue in the app's source code repository.
+| Action | Idle / Stopped | Editing | Running |
+| :--- | :--- | :--- | :--- |
+| **OK** | Start timer (or clear alert) | Done editing | Pause |
+| **Up** | Enter edit mode (`HH:MM:SS` / `Lead`) | Increase value | — |
+| **Down** | Reset timer / clear alert | Decrease value | Stop & reset |
+| **Left / Right** | Switch Count Down / Count Up | Change selected field | — |
+| **Back** | Exit app | Exit edit mode | Exit app |
 
-If you want to report abuse or violation of your rights, please open an issue in this repo with details.
+## Build with `ufbt`
 
-## Repository structure
-
-- `applications` - Apps Catalog manifests
-- `documentation` - Apps Catalog documentation, including notes on the build process and architecture
-- `tools` - CI/CD tools for workflow automation: verifying app manifest and its code, creating app code bundles
+```powershell
+Set-Location C:\Project\timer_clock
+$env:UFBT_STATE_DIR = "$env:USERPROFILE\.ufbt"
+py -m ufbt fap_timer_clock
